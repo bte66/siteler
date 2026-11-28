@@ -1,7 +1,7 @@
 {
-  "version": "2.3.0",
-  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-2.3.0.exe",
-  "sha256": "d4d9e545e8cbc1d2a44432bca7efde8fb08ec6f3634629634a8937eb0462738e",
-  "notes": "iPhone’dan iPhone’a tam aktarım; güncelleme gecikmesiz görünüyor; kablo/giriş sorunları ekranda uyarılıyor",
-  "sig": "WxWppjrURBWb2c0R7rq/e0XZaR1Xb9Z+YTQ04wpRnRn7YrIb39IAatDSHHf49Lyt9au6/XZV1yIsTa38AtsADg=="
+  "version": "2.4.0",
+  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-2.4.0.exe",
+  "sha256": "31d39f2a3d8615d9918dadb8b72303af2b2459802afc4d235365b8a4cc4ddc81",
+  "notes": "Her yönde 'Her şey' ya da tek tek seçim; iPhone→iPhone seçmeli aktarım; aktarım sırasında ne yapıldığı canlı gösteriliyor",
+  "sig": "c7KA/HhqV5pEidP8AydzRmz3R4C35ZSnxpwyx117+rUwfU2ptTHYKq7M3CwUXoDnsaO4MoivIKu5YkHB64ueAQ=="
 }
