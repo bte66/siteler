@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-2.0.0.exe",
-  "sha256": "1111f7b86f27685f7021e931b71be182d1a52c3e4fea143f1a854a15c7d29a4f",
-  "notes": "Kullanıcı adı ve şifreyle giriş, App Store aracı Windows düzeltmesi, bağlantı kopmalarına dayanıklılık",
-  "sig": "dHAg2PISv5YJsqxrvn/qQ1fhS27b7WDUaUPM6WDNMzi4vhJKq44GZTZML+DQu2XMGv3Blc36amwMxOoBsIqtDQ=="
+  "version": "2.1.0",
+  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-2.1.0.exe",
+  "sha256": "256083e8e0e04b12132f1282236bc18457694b07fc2fdd90ba41607ff4ed5d63",
+  "notes": "Apple yöntemi: iOS’a Taşı ile Android’den yeni iPhone’a WhatsApp dahil otomatik aktarım",
+  "sig": "zwpJBK6S2M9B2OPCn2v5zqiqM0nDnxYUo3Fn5ou6ykQMf0XFJ0HqNNZr+D009hsGVZQ+N/jOdWhi+fpYYnFEDw=="
 }
