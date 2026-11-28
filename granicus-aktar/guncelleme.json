@@ -1,7 +1,7 @@
 {
-  "version": "2.2.0",
-  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-2.2.0.exe",
-  "sha256": "7ec844bb3f2c71ec5fad5fbcfdc61bf6d70e43cc5dee9333c2aa264811cf5d81",
-  "notes": "WhatsApp asistanı: SIM'i taşımadan yedekten geri yükleme; Apple yönteminde WhatsApp kodu ekranda",
-  "sig": "Jx7DZLndFnPprqHQv5cB9W5ZaIi/xwTwCCVCku5L7/Avn2lF2RJZ3Tz1TmuTRUFPVsUNJ1jaX0xfEnrdff/cCw=="
+  "version": "2.2.1",
+  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-2.2.1.exe",
+  "sha256": "78f019159af8f18c78c09d218ccb79ac2736d9f272947451c830c990f2e6538a",
+  "notes": "Takılı ama görünmeyen telefonlar artık gösteriliyor (marka marka ne yapılacağı yazıyor); hangi telefondan aktarılacağı seçilebiliyor",
+  "sig": "L9CMYe8zmN78Qe9Zm4ZrEvbZh7ugksC1Oa0S6lZRRkRmTNVGgbY3jdlu/Rh5jmuVTCwhSypAJ1PjBEST1e5gDw=="
 }
