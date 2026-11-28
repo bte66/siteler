@@ -1,7 +1,7 @@
 {
-  "version": "2.4.0",
-  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-2.4.0.exe",
-  "sha256": "31d39f2a3d8615d9918dadb8b72303af2b2459802afc4d235365b8a4cc4ddc81",
-  "notes": "Her yönde 'Her şey' ya da tek tek seçim; iPhone→iPhone seçmeli aktarım; aktarım sırasında ne yapıldığı canlı gösteriliyor",
-  "sig": "c7KA/HhqV5pEidP8AydzRmz3R4C35ZSnxpwyx117+rUwfU2ptTHYKq7M3CwUXoDnsaO4MoivIKu5YkHB64ueAQ=="
+  "version": "2.4.1",
+  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-2.4.1.exe",
+  "sha256": "1213f73339caaccf5f681243ce49777613dff5f89b194ee1467c490a0e9b6e83",
+  "notes": "iPhone→iPhone düzeltmesi: fotoğraf, mesaj ve rehber artık yükleniyor; iPhone'umu Bul açıksa program bekler ve söyler; Apple Hesabı ekranı için yol tarifi",
+  "sig": "EgeaEx+2KzUAZXiCk94sTVvpp0ZTUjZjygqDg6JusLI63eww4vTm3Ylvf2lVdoVf1MpfjKyTharLRqdMf32ZCQ=="
 }
