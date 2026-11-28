@@ -88,7 +88,7 @@ let pass = '';
 try { pass = sessionStorage.getItem('gy') || ''; } catch (e) {}
 let shops = [];
 async function api(path, data) {
-  const r = await fetch('/yonetim/api/' + path, { method: data ? 'POST' : 'GET', headers: { 'X-Admin': pass, 'Content-Type': 'application/json' }, body: data ? JSON.stringify(data) : undefined });
+  const r = await fetch('/yonetim/api/' + path, { method: data ? 'POST' : 'GET', headers: { 'X-Admin': encodeURIComponent(pass.trim()), 'Content-Type': 'application/json' }, body: data ? JSON.stringify(data) : undefined });
   const j = await r.json().catch(() => ({}));
   if (r.status === 401) { logout(); throw new Error(j.error || 'Giriş gerekli'); }
   if (!r.ok) throw new Error(j.error || 'İşlem başarısız');
