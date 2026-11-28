@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granicus Yönetim</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#1c1c1e);--card:light-dark(#fff,#2a2a2c);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#e5e5ea,#3a3a3c);--blue:#0a84ff;--btn:light-dark(#0066cc,#0a84ff);--ok:light-dark(#1f8a3a,#30d158);--warn:light-dark(#b25e00,#ff9f0a);--bad:light-dark(#c4271c,#ff6961)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,14px)}
+header{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--blue);display:grid;place-items:center;flex:none}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:17px;margin:0 0 12px}
+.sub{color:var(--mute);font-size:14px;margin:2px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:14px;padding:14px 16px}.stat b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.stat span{color:var(--mute);font-size:13px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;height:44px;padding:0 12px;width:100%}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;height:44px;padding:0 16px;cursor:pointer;background:var(--btn);color:#fff}
+button.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}button.red{background:transparent;color:var(--bad);border:1px solid var(--line)}
+button:disabled{opacity:.45}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:1px}
+.msg{font-size:14px;margin-top:10px;min-height:1.5em}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mute{color:var(--mute)}
+.shop{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+.shop:first-child{border-top:0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--ok) 15%,transparent)}.pill.warn{background:color-mix(in srgb,var(--warn) 15%,transparent)}.pill.bad{background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.acts button{height:36px;font-size:14px;padding:0 10px}
+.ev{font-size:14px;border-top:1px solid var(--line);padding:8px 0}.ev:first-child{border-top:0}
+.ev pre{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-radius:8px;padding:8px;margin:6px 0 0;max-height:240px;overflow:auto}
+dialog{border:0;border-radius:16px;padding:20px;background:var(--card);color:var(--ink);width:min(420px,92vw)}dialog::backdrop{background:rgba(0,0,0,.4)}
+#login{max-width:380px;margin:12vh auto}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shop{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-4-4"/><path d="M20 16H7l4 4"/></svg></div>
+    <div><h1>Granicus Yönetim</h1><p class="sub">Granicus Aktar dükkân hesapları, abonelikler ve hata kayıtları</p></div>
+  </header>
+
+  <section id="login" class="card" hidden>
+    <h2>Yönetim girişi</h2>
+    <form id="lf"><label>Yönetim şifresi<input id="ap" type="password" autocomplete="current-password" required></label>
+    <div style="margin-top:12px"><button style="width:100%">Giriş</button></div><div class="msg bad" id="lm"></div></form>
+  </section>
+
+  <main id="app" hidden>
+    <div class="stats">
+      <div class="stat"><b id="s1">0</b><span>aktif dükkân</span></div>
+      <div class="stat"><b id="s2">0</b><span>7 günde bitecek</span></div>
+      <div class="stat"><b id="s3">0</b><span>bu ay aktarım</span></div>
+      <div class="stat"><b id="s4">0</b><span>bu ay hata</span></div>
+    </div>
+    <section class="card">
+      <h2>Yeni dükkân hesabı</h2>
+      <form id="cf" class="grid" autocomplete="off">
+        <label>Dükkân adı<input id="cn" required maxlength="80"></label>
+        <label>Kullanıcı adı<input id="cu" required pattern="[a-zA-Z0-9._-]{3,32}" placeholder="örn. bigailetisim"></label>
+        <label>Şifre<input id="cp" required minlength="6" placeholder="en az 6 karakter"></label>
+        <label>Telefon (WhatsApp)<input id="ct" inputmode="tel" placeholder="05xx xxx xx xx"></label>
+        <label>Süre<select id="cm"><option value="1">1 ay</option><option value="3">3 ay</option><option value="6">6 ay</option><option value="12">12 ay</option></select></label>
+        <label>Alınan ücret (₺)<input id="ca" inputmode="decimal" placeholder="isteğe bağlı"></label>
+        <div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button>Hesabı oluştur</button><a id="cw" target="_blank" rel="noopener" hidden style="font-weight:600;color:var(--blue)">Bilgileri WhatsApp’tan gönder</a></div>
+      </form>
+      <div class="msg" id="cmsg" role="status"></div>
+    </section>
+    <section class="card"><h2>Dükkânlar</h2><div id="list"></div><div class="mute" id="empty" hidden>Henüz dükkân yok.</div></section>
+    <section class="card"><h2 id="evh">Son aktarımlar ve hatalar</h2><div id="events"></div></section>
+  </main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="df">
+  <h2 id="dt"></h2><div id="db" style="display:flex;flex-direction:column;gap:12px"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="sec" value="cancel">Vazgeç</button><button id="dok" value="ok">Kaydet</button></div>
+</form></dialog>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let pass = '';
+try { pass = sessionStorage.getItem('gy') || ''; } catch (e) {}
+let shops = [];
+async function api(path, data) {
+  const r = await fetch('/yonetim/api/' + path, { method: data ? 'POST' : 'GET', headers: { 'X-Admin': pass, 'Content-Type': 'application/json' }, body: data ? JSON.stringify(data) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { logout(); throw new Error(j.error || 'Giriş gerekli'); }
+  if (!r.ok) throw new Error(j.error || 'İşlem başarısız');
+  return j;
+}
+function logout() { pass = ''; try { sessionStorage.removeItem('gy'); } catch (e) {} $('app').hidden = true; $('login').hidden = false; }
+function fmt(d) { if (!d) return ''; const [y, m, dd] = d.slice(0, 10).split('-'); return dd + '.' + m + '.' + y; }
+function left(until) { return Math.round((Date.parse(until + 'T00:00:00Z') - Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z')) / 86400000) + 1; }
+function when(iso) { if (!iso) return 'hiç'; const d = new Date(iso); return d.toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }); }
+function waLink(phone, text) {
+  let d = String(phone || '').replace(/\D/g, ''); if (d.startsWith('0')) d = d.slice(1); if (d.length === 10) d = '90' + d;
+  return 'https://wa.me/' + (d.length >= 11 ? d : '') + '?text=' + encodeURIComponent(text);
+}
+async function load() {
+  const r = await api('list');
+  shops = r.shops || [];
+  let a = 0, soon = 0, tr = 0, er = 0;
+  $('list').innerHTML = shops.map((s) => {
+    const l = left(s.until);
+    const cls = !s.active || l <= 0 ? 'bad' : l <= 7 ? 'warn' : 'ok';
+    const st = !s.active ? 'Kapalı' : l <= 0 ? 'Süresi doldu' : l <= 7 ? l + ' gün kaldı' : 'Aktif · ' + l + ' gün';
+    if (s.active && l > 0) { a++; if (l <= 7) soon++; }
+    tr += s.transfers; er += s.errors;
+    return `<div class="shop"><div><b>${esc(s.shop_name)}</b> <span class="pill ${cls} ${cls}">${esc(st)}</span><br><span class="mute" style="font-size:13px">${esc(s.username)}${s.phone ? ' · ' + esc(s.phone) : ''}</span></div>
+      <div style="font-size:14px">Bitiş <b>${esc(fmt(s.until))}</b><br><span class="mute">${s.bound ? 'Bilgisayar: ' + esc(s.machine_name || 'bağlı') : 'Bilgisayar bağlanmadı'}</span></div>
+      <div style="font-size:14px">${s.transfers} aktarım · <span class="${s.errors ? 'bad' : 'mute'}">${s.errors} hata</span><br><span class="mute">Son görülme ${esc(when(s.last_seen))}</span></div>
+      <div class="acts"><button data-a="extend" data-id="${s.id}">Uzat</button><button class="sec" data-a="events" data-id="${s.id}">Kayıtlar</button><button class="sec" data-a="pass" data-id="${s.id}">Şifre</button>${s.bound ? `<button class="sec" data-a="release" data-id="${s.id}">Bilgisayarı serbest bırak</button>` : ''}<button class="red" data-a="toggle" data-id="${s.id}">${s.active ? 'Kapat' : 'Aç'}</button></div></div>`;
+  }).join('');
+  $('empty').hidden = shops.length > 0;
+  $('s1').textContent = a; $('s2').textContent = soon; $('s3').textContent = tr; $('s4').textContent = er;
+  loadEvents();
+}
+async function loadEvents(id) {
+  const r = await api('events', id ? { id } : {});
+  const s = id && shops.find((x) => x.id === id);
+  $('evh').textContent = s ? s.shop_name + ' · kayıtlar' : 'Son aktarımlar ve hatalar';
+  $('events').innerHTML = (r.events || []).map((e) => `<div class="ev"><span class="${e.kind === 'hata' || e.kind === 'baska-bilgisayar' || e.kind === 'hatali-giris' ? 'bad' : e.kind === 'aktarim' ? 'ok' : 'mute'}">●</span> <b>${esc(e.shop_name)}</b> · ${esc(when(e.at))}<br>${esc(e.summary)}${e.detail ? `<details><summary class="mute">Ayrıntı</summary><pre>${esc(e.detail)}</pre></details>` : ''}</div>`).join('') || '<div class="mute">Kayıt yok.</div>';
+}
+function ask(title, html) {
+  return new Promise((res) => {
+    $('dt').textContent = title; $('db').innerHTML = html; $('dlg').returnValue = '';
+    $('dlg').showModal();
+    $('dlg').addEventListener('close', () => res($('dlg').returnValue === 'ok'), { once: true });
+  });
+}
+$('lf').addEventListener('submit', async (e) => {
+  e.preventDefault(); pass = $('ap').value;
+  try { await load(); try { sessionStorage.setItem('gy', pass); } catch (x) {} $('login').hidden = true; $('app').hidden = false; $('ap').value = ''; $('lm').textContent = ''; }
+  catch (err) { $('lm').textContent = err.message; }
+});
+$('cf').addEventListener('submit', async (e) => {
+  e.preventDefault(); const m = $('cmsg'); m.className = 'msg'; m.textContent = '';
+  const d = { shopName: $('cn').value, username: $('cu').value, password: $('cp').value, phone: $('ct').value, months: $('cm').value, amount: $('ca').value };
+  try {
+    const r = await api('create', d);
+    m.className = 'msg ok'; m.textContent = `Hesap açıldı: ${d.shopName}, ${fmt(r.until)} tarihine kadar.`;
+    $('cw').href = waLink(d.phone, `Merhaba ${d.shopName}, Granicus Aktar hesabınız hazır.\n\nKullanıcı adı: ${d.username}\nŞifre: ${d.password}\nAbonelik: ${fmt(r.until)} tarihine kadar\n\nProgramı açınca bu bilgilerle giriş yapın. Hesap tek bilgisayarda çalışır.`);
+    $('cw').hidden = false;
+    $('cf').reset(); load();
+  } catch (err) { m.className = 'msg bad'; m.textContent = err.message; }
+});
+$('list').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const id = Number(b.dataset.id), s = shops.find((x) => x.id === id), a = b.dataset.a;
+  try {
+    if (a === 'events') { await loadEvents(id); $('evh').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (a === 'extend') {
+      if (!(await ask(s.shop_name + ' · uzat', '<label>Süre<select id="xm"><option value="1">1 ay</option><option value="3">3 ay</option><option value="6">6 ay</option><option value="12">12 ay</option></select></label><label>Alınan ücret (₺)<input id="xa" inputmode="decimal"></label>'))) return;
+      const r = await api('extend', { id, months: $('xm').value, amount: $('xa').value });
+      $('cmsg').className = 'msg ok'; $('cmsg').textContent = `${s.shop_name} ${fmt(r.until)} tarihine kadar uzatıldı.`;
+    }
+    if (a === 'pass') {
+      if (!(await ask(s.shop_name + ' · yeni şifre', '<label>Yeni şifre<input id="xp" minlength="6"></label>'))) return;
+      await api('update', { id, password: $('xp').value });
+      $('cmsg').className = 'msg ok'; $('cmsg').textContent = 'Şifre değiştirildi.';
+    }
+    if (a === 'release') {
+      if (!(await ask('Bilgisayarı serbest bırak', `<p>${esc(s.shop_name)} hesabı yeni bir bilgisayardan girilebilecek. Eski bilgisayar artık çalışmaz.</p>`))) return;
+      await api('update', { id, releaseMachine: true });
+    }
+    if (a === 'toggle') {
+      if (s.active && !(await ask('Hesabı kapat', `<p>${esc(s.shop_name)} programı en geç birkaç dakika içinde kullanamaz hale gelir.</p>`))) return;
+      await api('update', { id, active: !s.active });
+    }
+    load();
+  } catch (err) { $('cmsg').className = 'msg bad'; $('cmsg').textContent = err.message; }
+});
+if (pass) { load().then(() => { $('app').hidden = false; }).catch(() => logout()); } else logout();
+}
+</script>
+</body>
+</html>
