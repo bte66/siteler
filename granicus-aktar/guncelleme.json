@@ -1,7 +1,7 @@
 {
-  "version": "1.3.0",
-  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-1.3.0.exe",
-  "sha256": "5e9ff20316aba48acec4d108459e03791f8deda1003a94f0deec1c6f948e2af4",
-  "notes": "İlk sürüm: Android ve iPhone arasında otomatik aktarım",
-  "sig": "bcwGQNIcU5RknkknoeLH5Yub6DxRBzX+BP5fGXDCdFWzRuSDA6WKVOdZZ6sDxWevya5NkYz9VFXiRKOWhuiHAA=="
+  "version": "2.0.0",
+  "url": "https://raw.githubusercontent.com/bte66/siteler/main/granicus-aktar/GranicusAktar-Kurulum-2.0.0.exe",
+  "sha256": "1111f7b86f27685f7021e931b71be182d1a52c3e4fea143f1a854a15c7d29a4f",
+  "notes": "Kullanıcı adı ve şifreyle giriş, App Store aracı Windows düzeltmesi, bağlantı kopmalarına dayanıklılık",
+  "sig": "dHAg2PISv5YJsqxrvn/qQ1fhS27b7WDUaUPM6WDNMzi4vhJKq44GZTZML+DQu2XMGv3Blc36amwMxOoBsIqtDQ=="
 }
