@@ -9,7 +9,9 @@
 <meta property="og:description" content="Koltuk takımları, yatak odaları ve yemek odaları. Biga, İstiklal Caddesi.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1e1b18">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="img/fav-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -27,6 +29,8 @@ a{color:inherit}
 .bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+.logo img{display:block}
+.logo span{border-left:1px solid #d2d2d7;padding-left:10px}
 .logo i{width:32px;height:32px;border-radius:50%;background:var(--dark);color:var(--gold);display:grid;place-items:center;font:500 14px var(--serif);font-style:normal;letter-spacing:.02em}
 .menu{display:flex;gap:22px;font-size:14px}
 .menu a{text-decoration:none;color:var(--mut)}
@@ -74,7 +78,7 @@ h2{font:500 clamp(32px,4.4vw,48px)/1.06 var(--serif);letter-spacing:-.02em;margi
 .harita iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
 @media(max-width:820px){.ziyaret{grid-template-columns:minmax(0,1fr)}}
 footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 footer a{color:var(--mut)}
 /* telefonda alt çubuk */
 .mbar{display:none}
@@ -87,7 +91,7 @@ footer a{color:var(--mut)}
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="logo" href="#"><i>AE</i>Erenler Mobilya</a>
+  <a class="logo" href="#" aria-label="Biga Erenler Mobilya — Aziz Eren"><img src="img/logo-koyu-400.png" alt="Aziz Eren" width="400" height="250" style="height:34px;width:auto"><span>Erenler Mobilya</span></a>
   <nav class="menu" aria-label="Bölümler"><a href="#urunler">Ürünler</a><a href="#magaza">Mağaza</a><a href="#ziyaret">Ziyaret</a></nav>
   <a class="call" href="tel:+902863163030">Ara</a>
 </div></header>
@@ -149,7 +153,7 @@ footer a{color:var(--mut)}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yil">2026</span> Biga Erenler Mobilya</span><a href="https://www.instagram.com/bigaerenlermobilya/" target="_blank" rel="noopener">Instagram</a></div></footer>
+<footer><div class="wrap"><img src="img/logo-koyu-400.png" alt="Aziz Eren" width="400" height="250" style="height:40px;width:auto;opacity:.85" loading="lazy"><span>© <span id="yil">2026</span> Biga Erenler Mobilya</span><a href="https://www.instagram.com/bigaerenlermobilya/" target="_blank" rel="noopener">Instagram</a></div></footer>
 
 <nav class="mbar" aria-label="Hızlı iletişim"><a class="btn dk" href="tel:+902863163030">Ara</a><a class="btn lt" href="https://www.google.com/maps/search/?api=1&query=Hamdibey+Mah.+%C4%B0stiklal+Cad.+No%3A282%2F2+Biga" target="_blank" rel="noopener">Yol tarifi</a></nav>
 
