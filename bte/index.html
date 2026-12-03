@@ -15,7 +15,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter:wght@500;600&display=swap">
+<script>if(window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches)document.documentElement.className="ekran";</script>
 <style>
+.ekran .git,.ekran .not{display:none}
 html,body{margin:0;height:100%;background:#fff;color:#111}
 body{display:grid;place-items:center;text-align:center;font-family:Inter,system-ui,sans-serif;padding:24px;box-sizing:border-box}
 h1{margin:0;font:400 clamp(40px,11vw,72px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.025em}
@@ -36,7 +38,7 @@ h1{margin:0;font:400 clamp(40px,11vw,72px)/1.05 Newsreader,Georgia,serif;letter-
 <script>
 (function(){var hedef='https://claude.ai/artifact/MLKmrMA4RvgddnE7NR17uu';
 var ekran=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-if(ekran){document.getElementById('not').textContent='Açılıyor…';setTimeout(function(){location.replace(hedef)},350)}})();
+if(ekran){setTimeout(function(){location.replace(hedef)},250)}})();
 </script>
 </body>
 </html>
